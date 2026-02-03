@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusula Yaka | Profesyoneller İçin Dijital Otorite</title>
+    <meta name="description"
+        content="Pusula Yaka - Avukatlar, Finansçılar ve Seçkin Profesyoneller için butik dijital mimarlık ve otorite çözümleri.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237D8E7E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'></circle><polygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'></polygon></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ivory': '#F9F8F4',
+                        'sage': '#7D8E7E',
+                        'sage-dark': '#3A4D3F',
+                        'charcoal': '#2C3338',
+                        'sage-light': '#98A699',
+                        'grey-muted': '#5F6B75',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F8F4;
+            color: #2C3338;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #3A4D3F;
+        }
+
+        .premium-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(249, 248, 244, 0.7);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #7D8E7E;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #7D8E7E;
+        }
+
+        .btn-premium {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%) rotate(45deg) scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .pulse-btn {
+            box-shadow: 0 0 0 0 rgba(125, 142, 126, 0.4);
+        }
+
+        .pulse-btn:hover {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(125, 142, 126, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(125, 142, 126, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(125, 142, 126, 0);
+            }
+        }
+
+        .custom-bubble {
+            border-bottom-right-radius: 0.5rem;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-ivory text-charcoal">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 md:py-6">
+        <div class="container mx-auto px-4 md:px-12 flex justify-between items-center">
+            <a href="#" class="text-xl md:text-2xl font-serif font-bold tracking-tight">
+                <span class="text-sage">Pusula</span>Yaka
+            </a>
+
+            <!-- Mobile Simple Navigation (Top Right) -->
+            <div class="flex md:hidden items-center gap-3">
+                <a href="#paketler"
+                    class="text-[10px] font-bold tracking-[0.1em] uppercase text-charcoal/60 px-2 py-2">Paketler</a>
+                <a href="#iletisim"
+                    class="bg-charcoal text-ivory text-[10px] font-bold tracking-[0.1em] uppercase px-4 py-2.5 rounded-full shadow-lg">Teklif
+                    Al</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-10 text-sm font-medium tracking-widest uppercase">
+                <a href="#uzmanlik" class="nav-link">Uzmanlık</a>
+                <a href="#hizmetler" class="nav-link">Hizmetler</a>
+                <a href="#paketler" class="nav-link">Paketler</a>
+                <a href="#iletisim" class="bg-charcoal text-ivory px-6 py-2 rounded-full text-xs btn-premium">TEKLİF
+                    AL</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+        class="relative min-h-[90vh] md:min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-white">
+        <div class="absolute inset-0 z-0 text-center">
+            <img src="hero_bg.png" loading="lazy" alt="Pusula Yaka" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-ivory/60 backdrop-blur-[2px]"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-ivory/40 to-ivory"></div>
+        </div>
+
+        <div class="container mx-auto px-6 md:px-12 relative z-10 text-center">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-sage font-medium tracking-[0.3em] uppercase text-[10px] md:text-xs mb-6 md:mb-8 block">
+                    PRESTİJİN DİJİTAL MİMARLIĞI</h2>
+                <h1
+                    class="text-4xl md:text-7xl lg:text-8xl font-serif font-bold leading-[1.2] md:leading-[1.1] mb-8 hero-title px-2">
+                    İsminiz En Değerli <br class="hidden sm:block"> <span class="italic text-sage">Markanızdır.</span>
+                    <br> Biz Onu İnşa Ediyoruz.
+                </h1>
+                <p class="text-charcoal font-medium max-w-xl mx-auto text-base md:text-xl mb-12 leading-relaxed px-4">
+                    Avukatlar, Finansçılar ve Seçkin Profesyoneller için butik dijital mimarlık çözümleri.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 hero-cta">
+                    <a href="#iletisim"
+                        class="w-full sm:w-auto bg-sage text-white px-10 py-5 rounded-full font-medium hover:bg-charcoal transition-all duration-500 shadow-xl shadow-sage/20 btn-premium min-w-[240px]">
+                        Prestijinizi Başlatın
+                    </a>
+                    <a href="#hizmetler"
+                        class="w-full sm:w-auto border border-charcoal/30 text-charcoal px-10 py-5 rounded-full font-medium hover:bg-charcoal hover:text-white transition-all duration-500 min-w-[240px]">
+                        Hizmetlerimizi İnceleyin
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40 hidden sm:block">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Sectoral Expertise Section -->
+    <section id="uzmanlik" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12 text-center md:text-left">
+            <div class="mb-16">
+                <h2 class="text-sage font-bold tracking-[0.2em] uppercase text-sm mb-4">Sektörel Uzmanlık</h2>
+                <h3 class="text-4xl md:text-5xl font-serif font-bold">Alana Özgü <span
+                        class="italic text-sage">Prestij.</span></h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- 1. Hukuk & Avukatlık -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="scale" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Hukuk & Avukatlık</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Güven inşa eden dijital
+                        kaleler."</p>
+                </div>
+
+                <!-- 2. Finans & Yatırım -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="trending-up" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Finans & Yatırım</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Rakamların gücünü
+                        prestije dönüştürün."</p>
+                </div>
+
+                <!-- 3. Sağlık & Psikoloji -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="heart" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Sağlık & Psikoloji</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Danışanlarınız için
+                        huzurlu bir karşılama."</p>
+                </div>
+
+                <!-- 4. Mimarlık & Tasarım -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="compass" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Mimarlık & Tasarım</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Estetiği dijital dünyaya
+                        taşıyoruz."</p>
+                </div>
+
+                <!-- 5. Spor & Performans -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="award" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Spor & Performans</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Başarınızı global bir
+                        markaya dönüştürün."</p>
+                </div>
+
+                <!-- 6. Akademi & Eğitim -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-sage/10 transition-all duration-500 border border-charcoal/5 group text-left">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-ivory rounded-2xl flex items-center justify-center mb-6 text-sage group-hover:bg-sage group-hover:text-white transition-all duration-500 shadow-sm">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 md:w-7 md:h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Akademi & Eğitim</h4>
+                    <p class="text-charcoal font-medium leading-relaxed text-sm md:text-base">"Bilginizi dijital
+                        otoriteyle taçlandırın."</p>
+                </div>
+            </div>
+
+            <p class="mt-12 text-center text-charcoal/40 text-[10px] tracking-[0.2em] font-medium uppercase">
+                Ve tüm seçkin profesyoneller için butik çözümler.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetler" class="py-20 md:py-32 bg-ivory/30">
+        <div class="container mx-auto px-6 md:px-12 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 md:mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-sage font-bold tracking-[0.2em] uppercase text-sm mb-4">Hizmetlerimiz</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif font-bold leading-tight">Markanız İçin <br
+                            class="md:hidden"> <span class="italic">Küratörlük</span> Yapıyoruz.</h3>
+                </div>
+                <p class="text-charcoal font-medium max-w-xs text-sm md:text-base">İhtiyacınıza yönelik terzi usulü
+                    dijital çözümler üretiyoruz.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="service-card p-10 border border-white bg-white/50 rounded-3xl text-left">
+                    <div class="w-12 h-12 bg-sage/10 text-sage rounded-xl flex items-center justify-center mb-8">
+                        <i data-lucide="paint-brush" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-serif mb-4">Marka Kimliği</h4>
+                    <p class="text-charcoal/60 leading-relaxed text-sm md:text-base">Logonuzdan renk paletinize kadar
+                        markanızın ruhunu yansıtan premium bir görsel dil.</p>
+                </div>
+                <div class="service-card p-10 border border-white bg-white/50 rounded-3xl text-left">
+                    <div class="w-12 h-12 bg-sage/10 text-sage rounded-xl flex items-center justify-center mb-8">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-serif mb-4">Web Deneyimi</h4>
+                    <p class="text-charcoal/60 leading-relaxed text-sm md:text-base">Kullanıcıyı büyüleyen, hızlı ve
+                        responsive ultra-modern web arayüzleri.</p>
+                </div>
+                <div class="service-card p-10 border border-white bg-white/50 rounded-3xl text-left">
+                    <div class="w-12 h-12 bg-sage/10 text-sage rounded-xl flex items-center justify-center mb-8">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-2xl font-serif mb-4">Dijital Strateji</h4>
+                    <p class="text-charcoal/60 leading-relaxed text-sm md:text-base">Veri odaklı büyüme stratejileri ve
+                        sosyal medya yönetimi ile görünür olun.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="paketler" class="py-20 md:py-32 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-sage font-bold tracking-[0.2em] uppercase text-sm mb-4">Fiyatlandırma</h2>
+            <h3 class="text-4xl md:text-6xl font-serif font-bold mb-8 md:mb-12">Prestijinizi <span
+                    class="italic text-sage">Bugün</span> Başlatın.</h3>
+            <p class="text-grey-muted font-semibold text-sm md:text-base mb-16 md:mb-20 uppercase tracking-widest">
+                Dilerseniz biz sizi ziyaret edelim, projenizi yüz yüze planlayalım.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
+                <!-- Paket 1: Hızlı Başlangıç -->
+                <div
+                    class="bg-ivory p-8 md:p-10 rounded-[2.5rem] border border-charcoal/5 flex flex-col relative group hover:shadow-2xl transition-all duration-500 text-left">
+                    <div
+                        class="absolute -top-4 left-8 bg-sage text-white px-4 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest">
+                        24 Saat Teslim</div>
+                    <h4 class="text-2xl font-serif mb-4">Hızlı Başlangıç</h4>
+                    <div class="text-3xl font-serif mb-8 text-charcoal">
+                        <span class="text-charcoal/30 line-through text-xs block mb-1">5.999 TL</span>
+                        2.499 TL
+                    </div>
+                    <ul class="space-y-4 mb-2 flex-grow text-sm text-charcoal/70">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>Landing Page Tasarımı</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>Mobil & Tablet Uyum</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>Hızlı WhatsApp Hattı</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="zap"
+                                class="w-4 h-4 text-sage mt-0.5 font-bold"></i> <span class="font-bold">24 Saatte Yayına
+                                Alma</span></li>
+                    </ul>
+                    <p class="text-[10px] text-sage font-bold mb-8 italic">☕ İstanbul içi yüz yüze kahve eşliğinde
+                        danışmanlık dahildir.</p>
+                    <a href="https://wa.me/905393474450?text=Merhaba%2C%20H%C4%B1zl%C4%B1%20Ba%C5%9Flang%C4%B1%C3%A7%20paketi%20ile%2024%20saatte%20yay%C4%B1na%20ge%C3%A7mek%20istiyorum."
+                        target="_blank"
+                        class="w-full bg-charcoal text-white py-4 md:py-5 rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-sage transition-all text-center">Hemen
+                        Başlayalım</a>
+                </div>
+
+                <!-- Paket 2: Dijital Prestij -->
+                <div
+                    class="bg-white p-8 md:p-10 rounded-[2.5rem] border-2 border-sage/20 flex flex-col relative group hover:shadow-2xl transition-all duration-500 shadow-lg text-left">
+                    <div
+                        class="absolute -top-4 left-8 bg-charcoal text-white px-4 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest">
+                        48 Saat Teslim</div>
+                    <h4 class="text-2xl font-serif mb-4">Dijital Prestij</h4>
+                    <div class="text-3xl font-serif mb-8 text-charcoal">
+                        <span class="text-charcoal/30 line-through text-xs block mb-1">11.999 TL</span>
+                        4.999 TL
+                    </div>
+                    <ul class="space-y-4 mb-2 flex-grow text-sm text-charcoal font-medium">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>5 Sayfa Kurumsal Yapı</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>Slider & Görsel Sunum</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>SEO & E-Posta Kurulumu</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="clock"
+                                class="w-4 h-4 text-sage mt-0.5 font-bold"></i> <span class="font-bold">48 Saatte
+                                Anahtar Teslim</span></li>
+                    </ul>
+                    <p class="text-[10px] text-sage font-bold mb-8 italic">☕ İstanbul içi yüz yüze kahve eşliğinde
+                        danışmanlık dahildir.</p>
+                    <a href="https://wa.me/905393474450?text=Merhaba%2C%20Dijital%20Prestij%20paketi%20hakk%C4%B1nda%20detayl%C4%B1%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum."
+                        target="_blank"
+                        class="w-full bg-sage text-white py-4 md:py-5 rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-charcoal transition-all text-center">Hemen
+                        Başlayalım</a>
+                </div>
+
+                <!-- Paket 3: AI Otorite -->
+                <div
+                    class="bg-charcoal text-white p-8 md:p-10 rounded-[2.5rem] flex flex-col relative group hover:shadow-2xl transition-all duration-500 shadow-2xl text-left">
+                    <div
+                        class="absolute -top-4 left-8 bg-sage text-white px-4 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest">
+                        72 Saat Teslim</div>
+                    <h4 class="text-2xl font-serif mb-4 italik italic">AI Otorite</h4>
+                    <div class="text-3xl font-serif mb-8">
+                        <span class="text-white/20 line-through text-xs block mb-1">17.999 TL</span>
+                        7.499 TL
+                    </div>
+                    <ul class="space-y-4 mb-2 flex-grow text-sm text-white font-medium">
+                        <li class="flex items-start gap-3"><i data-lucide="bot" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>AI Chatbot Entegrasyonu</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="calendar"
+                                class="w-4 h-4 text-sage mt-0.5"></i> <span>Online Randevu Sistemi</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="search" class="w-4 h-4 text-sage mt-0.5"></i>
+                            <span>Google Kaydı & Prestij</span>
+                        </li>
+                        <li class="flex items-start gap-3"><i data-lucide="sparkles"
+                                class="w-4 h-4 text-sage mt-0.5 font-bold text-white"></i> <span
+                                class="font-bold text-white">72 Saatte Akıllı Sistem</span></li>
+                    </ul>
+                    <p class="text-[10px] text-sage font-medium mb-8 italic">☕ İstanbul içi yüz yüze kahve eşliğinde
+                        danışmanlık dahildir.</p>
+                    <a href="https://wa.me/905393474450?text=Merhaba%2C%20AI%20Otorite%20ve%20Chatbot%20sistemiyle%20ilgili%20bilgi%20alabilir%20miyim%3F"
+                        target="_blank"
+                        class="w-full bg-white text-charcoal py-4 md:py-5 rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-sage hover:text-white transition-all text-center">Hemen
+                        Başlayalım</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Card Section -->
+    <section class="py-12 bg-ivory">
+        <div class="container mx-auto px-6 md:px-12">
+            <div
+                class="bg-white border-2 border-sage/20 rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl shadow-sage/5">
+                <div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+                    <div class="w-16 h-16 bg-sage/10 text-sage rounded-2xl flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold mb-2">İstanbul İçi Yüz Yüze Görüşme</h3>
+                        <p class="text-charcoal font-medium text-sm md:text-base max-w-md">Projelerinizi Üsküdar veya
+                            dilediğiniz bir lokasyonda kahve eşliğinde planlayalım. <br> <span
+                                class="font-bold text-sage-dark italic mt-2 block">"Güven en büyük
+                                referansımızdır."</span></p>
+                    </div>
+                </div>
+                <div class="shrink-0 relative z-10">
+                    <a href="https://wa.me/905393474450?text=Merhaba%2C%20prestijli%20web%20sitem%20i%C3%A7in%20bir%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20randevusu%20olu%C5%9Fturmak%20istiyorum."
+                        target="_blank"
+                        class="inline-flex items-center gap-2 bg-charcoal text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-sage transition-all shadow-lg active:scale-95">RANDEVU
+                        OLUŞTUR</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-20">
+            <div>
+                <h2 class="text-sage font-bold tracking-[0.2em] uppercase text-sm mb-4">Bize Ulaşın</h2>
+                <h3 class="text-4xl md:text-6xl font-serif font-bold mb-6 md:mb-8">Geleceğinizi <br class="md:hidden">
+                    <span class="italic text-sage">Tasarlayalım.</span>
+                </h3>
+                <p class="text-grey-muted text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold mb-12">Dilerseniz
+                    biz sizi ziyaret edelim</p>
+                <div class="space-y-6 text-charcoal font-bold">
+                    <p class="flex items-center gap-4 text-sm md:text-base"><i data-lucide="mail"
+                            class="w-5 h-5 text-sage"></i> merhaba@pusulayaka.com</p>
+                    <p class="flex items-center gap-4 text-sm md:text-base"><i data-lucide="map-pin"
+                            class="w-5 h-5 text-sage"></i> Üsküdar, İstanbul</p>
+                </div>
+            </div>
+            <div id="form-container"
+                class="bg-ivory p-8 md:p-12 rounded-[2.5rem] md:rounded-[3rem] transition-all duration-700 relative shadow-sm">
+                <form id="contact-form" class="space-y-6">
+                    <input type="text" id="contact-name" required placeholder="İsim Soyisim"
+                        class="w-full bg-white rounded-2xl px-6 py-4 md:py-5 outline-none focus:ring-2 focus:ring-sage shadow-sm text-sm font-medium">
+                    <div class="relative">
+                        <select required id="specialty-select"
+                            class="w-full bg-white rounded-2xl px-6 py-4 md:py-5 outline-none focus:ring-2 focus:ring-sage shadow-sm text-sm appearance-none cursor-pointer transition-colors duration-300 font-medium">
+                            <option value="" disabled selected>Lütfen Mesleğinizi Seçiniz</option>
+                            <option>Avukat / Hukuk Danışmanı</option>
+                            <option>Psikolog / Terapist</option>
+                            <option>Finans Uzmanı / Yatırım Danışmanı</option>
+                            <option>Profesyonel Sporcu / Antrenör</option>
+                            <option>Doktor / Diş Hekimi</option>
+                            <option>Mimar / İç Mimar</option>
+                            <option>Mali Müşavir / Muhasebe Uzmanı</option>
+                            <option>Gayrimenkul Danışmanı / Broker</option>
+                            <option>Akademisyen / Eğitmen</option>
+                            <option>Sanatçı / Dijital İçerik Üreticisi</option>
+                            <option>Üst Düzey Yönetici / CEO</option>
+                            <option>Diğer Profesyoneller</option>
+                        </select>
+                        <i data-lucide="chevron-down"
+                            class="absolute right-6 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal/30 pointer-events-none"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <input type="text" id="contact-address"
+                            placeholder="Ziyaret Adresiniz (İstanbul içi yüz yüze görüşme istiyorsanız belirtiniz)"
+                            class="w-full bg-white/50 rounded-2xl px-6 py-4 md:py-5 outline-none focus:ring-2 focus:ring-sage shadow-sm text-sm border-dashed border border-charcoal/20 font-medium">
+                        <p class="text-[10px] text-grey-muted ml-2 italic font-bold">Ofisinize gelelim, hayalinizdeki
+                            projeyi yerinde dinleyelim.</p>
+                    </div>
+                    <textarea required id="contact-message" rows="4" placeholder="Mesajınız..."
+                        class="w-full bg-white rounded-2xl px-6 py-4 md:py-5 outline-none focus:ring-2 focus:ring-sage shadow-sm text-sm font-medium"></textarea>
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-charcoal text-white py-4 md:py-6 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-sage transition-all shadow-lg flex items-center justify-center gap-3">
+                        <span id="btn-text">GÖNDER</span>
+                        <div id="btn-loader"
+                            class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin">
+                        </div>
+                    </button>
+                </form>
+                <div id="success-message"
+                    class="hidden flex flex-col items-center justify-center py-20 text-center animate-fade-in">
+                    <div
+                        class="w-16 h-16 md:w-20 md:h-20 bg-sage text-white rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="sparkles" class="w-8 h-8 md:w-10 md:h-10"></i>
+                    </div>
+                    <h4 class="text-2xl font-serif mb-2">WhatsApp'a aktarılıyorsunuz...</h4>
+                    <p class="text-charcoal/60 text-sm">Talebiniz yıldızlara ulaştı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-charcoal/5 text-center px-6">
+        <h2 class="text-2xl font-serif font-bold mb-2"><span class="text-sage">Pusula</span>Yaka</h2>
+        <p class="text-[10px] tracking-[0.2em] uppercase text-charcoal/40 mb-8 font-bold">Dijital Prestij Mimarlığı</p>
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="#" class="text-charcoal/30 hover:text-sage transition-colors"><i data-lucide="instagram"
+                    class="w-6 h-6"></i></a>
+            <a href="#" class="text-charcoal/30 hover:text-sage transition-colors"><i data-lucide="linkedin"
+                    class="w-6 h-6"></i></a>
+        </div>
+        <p class="text-[10px] text-charcoal/20 uppercase">© 2024 Pusula Yaka Agency</p>
+    </footer>
+
+
+    <!-- Pusula AI Chatbot -->
+    <div id="ai-chat-widget" class="fixed bottom-6 right-6 z-[100] md:bottom-8 md:right-8 flex flex-col items-end">
+        <button id="chat-toggle"
+            class="w-14 h-14 md:w-16 md:h-16 bg-sage text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform pulse-btn group">
+            <i data-lucide="message-square" class="w-7 h-7 md:w-8 md:h-8 group-hover:hidden"></i>
+            <i data-lucide="sparkles" class="w-7 h-7 md:w-8 md:h-8 hidden group-hover:block animate-pulse"></i>
+        </button>
+        <div id="chat-window"
+            class="w-[320px] sm:w-[350px] md:w-[400px] h-[500px] md:h-[550px] bg-white rounded-[2.5rem] shadow-2xl border border-charcoal/5 flex flex-col overflow-hidden opacity-0 translate-y-10 pointer-events-none transition-all duration-500 mt-4 custom-bubble">
+            <div class="bg-charcoal p-6 text-white flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sage rounded-2xl flex items-center justify-center shadow-lg"><i
+                            data-lucide="bot" class="w-6 h-6"></i></div>
+                    <div>
+                        <h5 class="text-sm font-bold">Pusula AI</h5>
+                        <p class="text-[9px] text-sage font-bold tracking-widest uppercase">Online</p>
+                    </div>
+                </div>
+                <button id="chat-close" class="text-white/40 hover:text-white"><i data-lucide="x"
+                        class="w-5 h-5 md:w-6 md:h-6"></i></button>
+            </div>
+            <div id="chat-messages" class="flex-grow p-6 overflow-y-auto space-y-4 bg-ivory/20 no-scrollbar">
+                <div
+                    class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm text-sm border border-charcoal/5 max-w-[85%] animate-fade-in">
+                    Merhaba! Ben <strong>Pusula</strong>. Bugün prestijinizi hangi zirveye taşıyoruz? ✨ <br><br>
+                    İstanbul içindeyseniz adresinizi bırakın, sizi ziyaret edip projenizi yüz yüze planlayalım. Hangi
+                    semttesiniz?
+                </div>
+                <div id="quick-replies" class="flex flex-col gap-2">
+                    <button onclick="botReply('lansman')"
+                        class="text-left text-[11px] bg-white border border-charcoal/5 px-4 py-3 rounded-xl hover:border-sage hover:text-sage transition-all shadow-sm">Lansman
+                        fiyatını kaçırmak istemiyorum! 🚀</button>
+                    <button onclick="botReply('chatbot')"
+                        class="text-left text-[11px] bg-white border border-charcoal/5 px-4 py-3 rounded-xl hover:border-sage hover:text-sage transition-all shadow-sm">AI
+                        Chatbot nasıl çalışıyor? 🤖</button>
+                    <button onclick="botReply('trust')"
+                        class="text-left text-[11px] bg-white border border-charcoal/5 px-4 py-3 rounded-xl hover:border-sage hover:text-sage transition-all shadow-sm">Size
+                        nasıl güvenebilirim? 🛡️</button>
+                </div>
+            </div>
+            <div class="p-6 bg-white border-t border-charcoal/5 shrink-0">
+                <a href="https://wa.me/905393474450" target="_blank"
+                    class="w-full flex items-center justify-center gap-3 bg-green-500/10 text-green-600 py-4 rounded-xl hover:bg-green-500 hover:text-white transition-all font-bold text-[11px] uppercase group">
+                    <i data-lucide="phone" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> WHATSAPP İLE
+                    BAĞLAN
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('premium-blur', 'py-3', 'shadow-md');
+            else nav.classList.remove('premium-blur', 'py-3', 'shadow-md');
+        });
+
+        const specialtySelect = document.getElementById('specialty-select');
+        specialtySelect.addEventListener('change', () => {
+            if (specialtySelect.value !== "") {
+                specialtySelect.classList.add('bg-green-50/50', 'border-sage/20');
+                specialtySelect.parentElement.querySelector('i').classList.add('text-sage');
+            }
+        });
+
+        const contactForm = document.getElementById('contact-form');
+        const successMsg = document.getElementById('success-message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('contact-name').value;
+            const specialty = document.getElementById('specialty-select').value;
+            const address = document.getElementById('contact-address').value;
+            const message = document.getElementById('contact-message').value;
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnLoader = document.getElementById('btn-loader');
+
+            if (!name || !specialty || !message) {
+                alert('Lütfen tüm zorunlu alanları (İsim, Uzmanlık ve Mesaj) dolduron.');
+                return;
+            }
+
+            // Show loading state
+            btnText.textContent = "WhatsApp'a Aktarılıyorsunuz...";
+            btnLoader.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            // Prepare WhatsApp message
+            const addressPart = address ? `Adresim: ${address}` : "İstanbul içi yüz yüze görüşme isteniyor.";
+            const waText = `Merhaba Pusula Yaka! Ben ${name}, ${specialty} alanında prestijli bir dijital varlık oluşturmak istiyorum.
+
+${addressPart}
+
+Mesajım: ${message}`;
+
+            const encodedText = encodeURIComponent(waText);
+            const waLink = `https://wa.me/905393474450?text=${encodedText}`;
+
+            setTimeout(() => {
+                contactForm.classList.add('opacity-0');
+                setTimeout(() => {
+                    contactForm.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#7D8E7E', '#F9F8F4', '#2C2C2C'] });
+
+                    // Trigger redirect
+                    window.location.href = waLink;
+                }, 500);
+            }, 1500);
+        });
+
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatClose = document.getElementById('chat-close');
+        const chatWindow = document.getElementById('chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+
+        function toggleChat() {
+            chatWindow.classList.toggle('opacity-0');
+            chatWindow.classList.toggle('pointer-events-none');
+            chatWindow.classList.toggle('translate-y-10');
+            chatWindow.classList.toggle('translate-y-0');
+        }
+        chatToggle.addEventListener('click', toggleChat);
+        chatClose.addEventListener('click', toggleChat);
+
+        function openChat(pkgName) {
+            if (chatWindow.classList.contains('opacity-0')) toggleChat();
+            addBotMessage(`Harika bir seçim! <strong>${pkgName}</strong> paketimiz ile ilgileniyorsunuz. Hangi detaydan başlayalım?`);
+        }
+
+        function addBotMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = "bg-white p-4 rounded-2xl rounded-tl-none shadow-sm text-sm border border-charcoal/5 max-w-[85%] animate-fade-in";
+            msgDiv.innerHTML = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function botReply(type) {
+            let resp = "";
+            if (type === 'lansman') resp = "Harika seçim! Kontenjanımız dolmadan sizi sıraya alıyorum. Çok yoğun talep var!";
+            else if (type === 'chatbot') resp = "Danışanlarınızı 7/24 karşılar, randevu alır ve siz uyurken bile prestijinizi korur.";
+            else if (type === 'trust') resp = "Sektörün en saygın isimleriyle butik olarak çalışıyoruz. Gizlilik bizim kırmızı çizgimizdir.";
+            addBotMessage(resp);
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".hero-title", { opacity: 0, y: 50, duration: 1, ease: "power3.out" });
+    </script>
+</body>
+
+</html>
